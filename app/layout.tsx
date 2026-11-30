@@ -4,10 +4,13 @@ import { LangProvider } from "@/lib/i18n";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const SITE_URL = "https://www.cherry-magic-sarajevo.com";
+const OG_IMAGE =
+  "/_next/image?url=%2Fimages%2Fbedroom%2Fcherry-magic-bedroom1.jpeg&w=1200&q=75";
+const OG_ALT = "Cozy bedroom with a red bed at Cherry Magic Apartment, Sarajevo";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://cherry-magic-appartment.vercel.app"
-  ),
+  metadataBase: new URL(SITE_URL),
   title: "Cherry Magic Apartment | Sarajevo",
   description:
     "A bright, modern family-friendly apartment in Sarajevo's green Višnjik neighbourhood. Sleeps up to 6 with baby cot, full kitchen, free parking, and easy self-check-in.",
@@ -22,22 +25,31 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Amna Kurbegović" }],
   creator: "Cherry Magic Apartment",
+  alternates: { canonical: "/" },
+  icons: { icon: "/images/logo/cherry-magic-logo.png" },
   openGraph: {
     title: "Cherry Magic Apartment | Sarajevo",
     description:
       "A bright, modern family-friendly apartment in Sarajevo's green Višnjik neighbourhood. Sleeps up to 6, baby-friendly, free parking.",
-    url: "https://cherry-magic-appartment.vercel.app",
+    url: SITE_URL,
     siteName: "Cherry Magic Apartment",
     images: [
       {
-        url: "/images/hero/hero-2.jpg",
+        url: OG_IMAGE,
         width: 1200,
-        height: 630,
-        alt: "Cherry Magic Apartment interior, Sarajevo"
+        type: "image/jpeg",
+        alt: OG_ALT
       }
     ],
     locale: "en_US",
     type: "website"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cherry Magic Apartment | Sarajevo",
+    description:
+      "Family-friendly apartment in Sarajevo's green Višnjik neighbourhood. Sleeps up to 6, baby-friendly, free parking.",
+    images: [OG_IMAGE]
   }
 };
 
@@ -46,11 +58,11 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "VacationRental",
-      "@id": "https://cherry-magic-appartment.vercel.app/#vacationrental",
+      "@id": `${SITE_URL}/#vacationrental`,
       "name": "Cherry Magic Apartment Sarajevo",
       "description":
         "Recently renovated, family-friendly 2-bedroom vacation rental apartment in the coveted Višnjik neighborhood of Sarajevo. Accommodates up to 6 guests with baby cot, high chair, full kitchen, fast Wi-Fi, air conditioning, and smart lock self-check-in.",
-      "url": "https://cherry-magic-appartment.vercel.app",
+      "url": SITE_URL,
       "telephone": "+38762926781",
       "address": {
         "@type": "PostalAddress",
@@ -74,7 +86,7 @@ const jsonLd = {
       "petsAllowed": "Exception for Service Dogs",
       "smokingAllowed": false,
       "checkinTime": "15:00",
-      "checkoutTime": "11:10",
+      "checkoutTime": "11:00",
       "amenityFeature": [
         { "@type": "LocationFeatureSpecification", "name": "Free Street Parking", "value": true },
         { "@type": "LocationFeatureSpecification", "name": "Paid Attended 24/7 Parking Opposite", "value": true },
@@ -94,10 +106,10 @@ const jsonLd = {
     },
     {
       "@type": "Organization",
-      "@id": "https://cherry-magic-appartment.vercel.app/#organization",
+      "@id": `${SITE_URL}/#organization`,
       "name": "Cherry Magic Apartment",
-      "url": "https://cherry-magic-appartment.vercel.app",
-      "logo": "https://cherry-magic-appartment.vercel.app/images/hero/hero-2.jpg",
+      "url": SITE_URL,
+      "logo": `${SITE_URL}/images/logo/cherry-magic-logo.png`,
       "founder": {
         "@type": "Person",
         "name": "Amna Kurbegović"

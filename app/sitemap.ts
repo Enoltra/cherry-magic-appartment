@@ -1,9 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://cherry-magic-appartment.vercel.app";
+  const baseUrl = "https://www.cherry-magic-sarajevo.com";
 
   return [
     {
