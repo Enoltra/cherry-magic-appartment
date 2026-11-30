@@ -6,8 +6,8 @@ import Footer from "@/components/Footer";
 
 const SITE_URL = "https://www.cherry-magic-sarajevo.com";
 const OG_IMAGE =
-  "/_next/image?url=%2Fimages%2Fbedroom%2Fcherry-magic-bedroom1.jpeg&w=1200&q=75";
-const OG_ALT = "Cozy bedroom with a red bed at Cherry Magic Apartment, Sarajevo";
+  "/_next/image?url=%2Fimages%2Fbedroom%2F00001cherry-magic-bedroom-1.jpeg&w=1200&q=75";
+const OG_ALT = "Bright bedroom at Cherry Magic Apartment, Sarajevo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
